@@ -5,8 +5,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
-import { makeBlinker } from './blink.js?v=202611241640';
-import { paintModel, paintMat, paintScene, PAINT_ON } from './paint3d.js?v=202611241640';   // 11/16 그림체(사용자 '3D 이질감' A안)
+import { makeBlinker } from './blink.js?v=202612021021';
+import { paintModel, paintMat, paintScene, PAINT_ON } from './paint3d.js?v=202612021021';   // 11/16 그림체(사용자 '3D 이질감' A안)
 
 export const SIZE = { small: 0.5, medium: 0.6, large: 0.7, short: 0.48, long: 0.5 };
 export const STAGE_K = { baby: 0.78, teen: 0.9, adult: 1 };
@@ -177,7 +177,7 @@ export function buildArena(scene, { half, lanes = 1, end, r }) {
 // art/3d/pets/<성향_단계>.glb(키 1·바닥 0, 동작 Run·Dash·Leap·Sit·Down·Walk…) — 없으면 null(부르는 쪽이 그림 판으로 대신)
 // 크기: 아기 크기(H×1.3, 10/29에 맞춘 값)를 기준으로 단계만큼 키운다
 export async function loadPet3d(scene, base, type, stage, src = null) {   // src: 시험용 다른 GLB(lab/play3d)
-  const g = await loadGLB(src ?? `${base}art/3d/pets/${type}_${stage}.glb?v=202611241640`);
+  const g = await loadGLB(src ?? `${base}art/3d/pets/${type}_${stage}.glb?v=202612021021`);
   if (!g) return null;
   const H = SIZE[type] ?? 0.55;
   const model = g.scene, mats = [];
@@ -247,9 +247,9 @@ export async function loadOwners(scene, base, n, r) {
   // 11/16 새 보호자 4명(tools/owner_rig.py — 앱 2D 보호자 그림 → Gemini 전신 → Meshy 3D, 그림체 텍스처): art/3d/owner0~3.glb.
   // 레인마다 다른 사람. 없으면 옛 보호자(owner.glb, 단색 저폴리)
   const order = shuffleR([0, 1, 2, 3], r);
-  const gs = await Promise.all(Array.from({ length: Math.min(n, 4) }, (_, i) => loadGLB(`${base}art/3d/owner${order[i]}.glb?v=202611241640`)));
+  const gs = await Promise.all(Array.from({ length: Math.min(n, 4) }, (_, i) => loadGLB(`${base}art/3d/owner${order[i]}.glb?v=202612021021`)));
   if (gs.every(Boolean)) return gs.flatMap((g) => ownerFrom(scene, g, r)).concat(n > 4 ? (await loadOwners(scene, base, n - 4, r)) : []);
-  const g = await loadGLB(`${base}art/3d/owner.glb?v=202611241640`);
+  const g = await loadGLB(`${base}art/3d/owner.glb?v=202612021021`);
   if (!g) return [];
   return ownerFrom(scene, g, r, n);
 }
@@ -299,7 +299,7 @@ function ownerFrom(scene, g, r, n = null, first = true) {
 
 // ---------- 그림 판(3D가 없을 때) ----------
 let BACKS = null;
-const backs = (base) => (BACKS ??= fetch(`${base}art/sprite/backs.json?v=202611241640`).then((x) => (x.ok ? x.json() : {})).catch(() => ({})));
+const backs = (base) => (BACKS ??= fetch(`${base}art/sprite/backs.json?v=202612021021`).then((x) => (x.ok ? x.json() : {})).catch(() => ({})));
 export async function backFrames(type, stage, base) {
   const have = await backs(base);
   const order = { baby: ['baby', 'teen', 'adult'], teen: ['teen', 'adult', 'baby'], adult: ['adult', 'teen', 'baby'] }[stage] ?? ['baby'];

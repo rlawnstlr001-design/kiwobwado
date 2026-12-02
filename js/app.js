@@ -1,20 +1,20 @@
 // 키워봐도될까 — 내 생활 그대로 30일 키워 보고 반려 준비도를 확인하는 입양 전 체험
-import * as db from './db.js?v=202611241640';
-import * as E from './engine.js?v=202611241640';
-import { C, loadContent, eventById, lessonById, foodById, momentById } from './content.js?v=202611241640';
-import { track } from './track.js?v=202611241640';
-import { roomHTML, mountRoom, timeOfDay, loadAnim, clipInfo } from './room.js?v=202611241640';
-import { openGames, GAMES, titleOf } from './games.js?v=202611241640';
-import * as K from './care.js?v=202611241640';
-import { openShop, openVet, openTreats } from './shop.js?v=202611241640';
-import * as M from './money.js?v=202611241640';
-import { isApp, initNative, scheduleCare, exactAlarm, shareImage, saveWidget, widgetCount } from './native.js?v=202611241640';
-import { makeCard } from './card.js?v=202611241640';
-import { runGuide } from './guide.js?v=202611241640';
-import { handCare } from './handcare.js?v=202611241640';
-import { sfx, ambient, stopAmbient, soundOn, setSound } from './sound.js?v=202611241640';
-import * as F from './fun.js?v=202611241640';
-import { training } from './train.js?v=202611241640';
+import * as db from './db.js?v=202612021021';
+import * as E from './engine.js?v=202612021021';
+import { C, loadContent, eventById, lessonById, foodById, momentById } from './content.js?v=202612021021';
+import { track } from './track.js?v=202612021021';
+import { roomHTML, mountRoom, timeOfDay, loadAnim, clipInfo } from './room.js?v=202612021021';
+import { openGames, GAMES, titleOf } from './games.js?v=202612021021';
+import * as K from './care.js?v=202612021021';
+import { openShop, openVet, openTreats } from './shop.js?v=202612021021';
+import * as M from './money.js?v=202612021021';
+import { isApp, initNative, scheduleCare, exactAlarm, shareImage, saveWidget, widgetCount } from './native.js?v=202612021021';
+import { makeCard } from './card.js?v=202612021021';
+import { runGuide } from './guide.js?v=202612021021';
+import { handCare } from './handcare.js?v=202612021021';
+import { sfx, ambient, stopAmbient, soundOn, setSound } from './sound.js?v=202612021021';
+import * as F from './fun.js?v=202612021021';
+import { training } from './train.js?v=202612021021';
 
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
@@ -812,7 +812,7 @@ async function handPlay() {
   let r = null;
   if (webgl3d()) {
     try {
-      const m = await import('./play3d.js?v=202611241640');
+      const m = await import('./play3d.js?v=202612021021');
       track(`play3d_${id}`);
       r = await (id === 'toy_tug' ? m.tug3d : m.wand3d)({ type: P().type, stage: E.stageOf(ageW(dayNow())) });
     } catch (e) { console.error(e); r = null; }

@@ -315,3 +315,17 @@ input[type=range] { width: 100%; accent-color: var(--forest); }
 .story-next { min-width: 92px; padding: 9px 18px; }
 @keyframes storyIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .story, .story-img { animation: none; } }
+/* 이별 화면(12/3) — 아이가 없는 거실, 빈 밥그릇, 창밖 옅은 무지개 */
+.farewell { text-align: center; padding: 8px 16px 32px; animation: storyIn .9s ease both; }
+.fw-room { position: relative; margin: 0 auto 18px; max-width: 420px; aspect-ratio: 1; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px rgba(45,42,38,.12); }
+.fw-room > img:first-child { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.55) brightness(.92); }
+.fw-rainbow { position: absolute; left: 91.5%; top: 11%; width: 8.5%; height: 32%; pointer-events: none; opacity: .5; filter: blur(1.5px);
+  background: radial-gradient(circle at 160% 95%, transparent 60%, #ff8f8f 62%, #ffc978 65%, #fff27a 68%, #95e08c 71%, #86c3ff 74%, #b996ff 77%, transparent 80%); }
+.fw-bowl { position: absolute; left: 44%; top: 74%; width: 13%; opacity: .9; }
+.farewell h2 { font-size: 22px; margin: 0 0 6px; }
+.farewell .sub { margin: 0 0 18px; }
+.fw-quote { font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--ink); margin: 0 0 14px; padding: 14px 0; border-top: 1px solid var(--paper-3); border-bottom: 1px solid var(--paper-3); }
+.farewell .fine { margin: 0 0 20px; }
+.farewell .btn { margin-top: 8px; }
+.fw-last { margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .farewell { animation: none; } }

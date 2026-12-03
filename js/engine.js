@@ -218,7 +218,9 @@ export const startStats = () => ({ ...START });
 export function pickEvents(profile, day, { events, seen, chains = [], triggers = [], lateToday = false }) {
   const sp = TYPES[profile.type].species;
   const course = courseOf(profile);
-  const fits = (e) => (e.species === 'both' || e.species === sp) && !seen.has(e.id) && (!e.courses || e.courses.includes(course));
+  // routes: 입양 경로(shelter|shop|breeder)별 사건 — 12/3 등록 이벤트를 경로마다 다르게(법상 세 경로 모두 등록된 채로 온다)
+  const route = profile.route || 'shelter';
+  const fits = (e) => (e.species === 'both' || e.species === sp) && !seen.has(e.id) && (!e.courses || e.courses.includes(course)) && (!e.routes || e.routes.includes(route));
   const out = [];
   for (const e of events) if (fits(e) && e.when.type === 'fixed' && (course === 'year' ? e.when.yearDay : e.when.day) === day) out.push(e);
   for (const c of chains) if (c.day === day) { const e = events.find((x) => x.id === c.id); if (e && fits(e)) out.push(e); }

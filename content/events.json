@@ -25,18 +25,38 @@
         { "label": "이번 달부터 시작", "score": 1, "cost": ["vet.heartworm_5kg"], "fx": { "health": 5, "bond": 0, "habit": 0 }, "reply": "1회 평균 16,542원. 매달이니 1년이면 약 20만원이에요." },
         { "label": "모기 나오는 여름에만", "score": -1, "cost": [], "fx": { "health": -5, "bond": 0, "habit": 0 }, "reply": "심장사상충학회는 '1년 12개월 내내'를 권해요." }
       ], "lesson": "heartworm", "src": ["ahs", "vetfee2025"] },
-    { "id": "register", "species": "dog", "kind": "law", "when": { "type": "fixed", "day": 6, "yearDay": 3 },
-      "title": "동물등록 하셨나요?", "text": "생후 2개월이 넘은 개는 30일 안에 등록해야 해요.",
+    { "id": "register", "species": "dog", "kind": "law", "routes": ["shop", "breeder"], "when": { "type": "fixed", "day": 6, "yearDay": 3 },
+      "title": "동물등록증 받으셨나요?", "text": "펫숍·브리더는 사는 사람 이름으로 동물등록을 신청한 뒤에 팔아야 해요(동물보호법 제79조). 받아 온 서류를 열어 봐요.",
       "choices": [
-        { "label": "이번 주에 등록(내장형)", "score": 1, "cost": ["register.chip_in"], "fx": { "health": 0, "bond": 0, "habit": 2 }, "reply": "수수료 1만원(식별장치 값은 병원마다 별도). 잃어버렸을 때 집으로 돌아올 길이 생겼어요." },
-        { "label": "나중에 하지 뭐", "score": -1, "cost": [], "fx": { "health": 0, "bond": 0, "habit": -2 }, "reply": "30일이 지나면 과태료 20만원(2차 40만·3차 60만원)이에요.", "next": { "id": "register_late", "after": 20 } }
-      ], "lesson": "register", "src": ["law_register", "seoul_register"] },
+        { "label": "등록증의 내 이름·전화번호를 확인한다", "score": 1, "cost": [], "fx": { "health": 0, "bond": 0, "habit": 2 }, "reply": "전화번호가 맞는지가 제일 중요해요. 칩이 있어도 주인을 못 찾은 이유 1위가 틀리거나 끊긴 전화번호(35.4%, 미국 보호소 53곳 조사)였어요." },
+        { "label": "판매자가 알아서 했겠지", "score": -1, "cost": [], "fx": { "health": 0, "bond": 0, "habit": -2 }, "reply": "등록 없이 팔았다면 법을 어긴 영업이에요. 그래도 등록 의무는 보호자에게 있어서, 안 돼 있으면 30일 안에 직접 해야 해요(안 하면 과태료 20만원부터).", "next": { "id": "register_late", "after": 20 } }
+      ], "lesson": "register", "src": ["law_adopt", "law_register", "lord2009_chip"] },
+    { "id": "register_shelter", "species": "dog", "kind": "law", "routes": ["shelter"], "when": { "type": "fixed", "day": 6, "yearDay": 3 },
+      "title": "동물등록, 내 연락처로 바뀌었나요?", "text": "지자체 보호센터는 동물등록을 마친 뒤 입양을 보내요(동물보호법 제45조). 구조단체에서 데려왔다면 등록이 돼 있는지부터 확인해요.",
+      "choices": [
+        { "label": "등록증·칩 번호를 확인하고 내 이름·연락처로 바꾼다", "score": 1, "cost": [], "fx": { "health": 0, "bond": 0, "habit": 2 }, "reply": "주인이 바뀌면 넘겨받은 사람이 30일 안에 신고해요(변경신고는 무료). 칩이 있어도 주인을 못 찾은 이유 1위가 틀린 전화번호(35.4%)였어요." },
+        { "label": "센터에서 다 해 줬겠지", "score": -1, "cost": [], "fx": { "health": 0, "bond": 0, "habit": -2 }, "reply": "센터에 남은 건 예전 연락처일 수 있어요. 넘겨받은 사람도 30일 안에 신고해야 하고, 늦으면 과태료 10만원부터예요." }
+      ], "lesson": "register", "src": ["law_adopt", "law_register", "lord2009_chip"] },
     { "id": "register_late", "species": "dog", "kind": "law", "when": { "type": "chain" },
       "title": "등록 기한이 얼마 안 남았어요", "text": "데려온 지 곧 30일이에요.",
       "choices": [
         { "label": "지금 등록한다", "score": 0, "cost": ["register.chip_in"], "fx": { "health": 0, "bond": 0, "habit": 2 }, "reply": "아슬아슬하게 기한 안에 했어요." },
         { "label": "그냥 둔다", "score": -1, "cost": ["fines.register.0"], "fx": { "health": 0, "bond": 0, "habit": -3 }, "reply": "체험에서는 과태료 20만원을 장부에 적었어요(실제 부과는 단속 시)." }
       ], "lesson": "register", "src": ["law_register"] },
+    { "id": "felv", "species": "cat", "kind": "vet", "vet": true, "when": { "type": "fixed", "day": 9, "yearDay": 3 },
+      "title": "고양이 백혈병(FeLV) 백신", "text": "병원에서 묻네요. '백혈병 백신도 맞힐까요? 실내 고양이라 안 맞히는 분도 있어요.'",
+      "choices": [
+        { "label": "백혈병 검사부터 하고 접종 일정을 잡는다", "score": 1, "cost": ["vet.consult"], "fx": { "health": 5, "bond": 0, "habit": 1 }, "reply": "1살 미만 고양이에게 백혈병 백신은 필수예요. 먼저 검사를 하고, 8주부터 3~4주 간격으로 2번, 1년 뒤 한 번 더 맞아요. (검사·접종비는 조사 자료가 없어 상담료만 적었어요)" },
+        { "label": "실내에서만 키울 거라 안 맞힌다", "score": -1, "cost": [], "fx": { "health": -3, "bond": 0, "habit": 0 }, "reply": "어릴수록 잘 걸려서 1살 전에는 실내 고양이도 필수로 권해요. 다 큰 뒤 다른 고양이와 만날 일이 없으면 그때 빼는 걸 병원과 상의해요." },
+        { "label": "검사 없이 바로 맞힌다", "score": 0, "cost": ["vet.consult"], "fx": { "health": 3, "bond": 0, "habit": 0 }, "reply": "접종 자체는 맞아요. 다만 지침은 맞히기 전에 먼저 백혈병 검사를 하라고 해요." }
+      ], "lesson": "vaccine_two", "src": ["aafp_vax2020", "vetfee2025"] },
+    { "id": "fireworks", "species": "dog", "kind": "behavior", "when": { "type": "random", "from": 5, "to": 30, "w": 2 },
+      "title": "펑! 불꽃놀이 밤", "text": "근처 축제에서 불꽃놀이가 시작됐어요. {name:이/가} 꼬리를 말고 떨면서 소파 밑으로 숨어요.",
+      "choices": [
+        { "label": "창문·커튼을 닫고 TV를 켜고 곁에 있는다", "score": 1, "cost": [], "fx": { "health": 0, "bond": 4, "habit": 1 }, "reply": "잘했어요. 숨고 싶어 하면 그 자리에 두고, 다가오면 차분히 달래 줘요. 개 셋 중 하나(32%)가 큰 소리를 많이 무서워하고, 그중 으뜸이 불꽃놀이예요." },
+        { "label": "달래면 버릇 될까 봐 모른 척한다", "score": 0, "cost": [], "fx": { "health": 0, "bond": -2, "habit": 0 }, "reply": "달래 줘도 괜찮아요. 모른 척한다고 나아지지 않아요(Dogs Trust). 떨기·숨기 말고 '움직임이 줄고 침을 흘리는 것'도 무서움 신호인데, 보호자들이 가장 놓쳐요." },
+        { "label": "이겨 내라고 산책을 데리고 나간다", "score": -1, "cost": [], "fx": { "health": -2, "bond": -6, "habit": 0 }, "reply": "불꽃놀이 중엔 억지로 데리고 나가지 않아요. 겁에 질려 도망칠 수 있어요 — 문·창문 단속, 칩 연락처 확인. 매번 이렇게 무서워하면 병원과 상의해요." }
+      ], "src": ["salonen2020_anxiety", "dogstrust_fireworks", "bristol2013_noise"] },
     { "id": "monthly2", "species": "both", "kind": "life", "courses": ["month"], "when": { "type": "fixed", "day": 31 },
       "title": "두 번째 달 장보기", "text": "사료·간식·패드(모래)가 다 떨어졌어요.",
       "choices": [ { "label": "장부에 적기", "score": 0, "cost": ["monthly.SPECIES"], "fx": { "health": 0, "bond": 0, "habit": 0 }, "reply": "한 달 평균 양육비(병원비 제외)를 적었어요." } ], "src": ["kb2025"] },

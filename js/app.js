@@ -1,20 +1,20 @@
 // 키워봐도될까 — 내 생활 그대로 30일 키워 보고 반려 준비도를 확인하는 입양 전 체험
-import * as db from './db.js?v=202612021021';
-import * as E from './engine.js?v=202612021021';
-import { C, loadContent, eventById, lessonById, foodById, momentById } from './content.js?v=202612021021';
-import { track } from './track.js?v=202612021021';
-import { roomHTML, mountRoom, timeOfDay, loadAnim, clipInfo } from './room.js?v=202612021021';
-import { openGames, GAMES, titleOf } from './games.js?v=202612021021';
-import * as K from './care.js?v=202612021021';
-import { openShop, openVet, openTreats } from './shop.js?v=202612021021';
-import * as M from './money.js?v=202612021021';
-import { isApp, initNative, scheduleCare, exactAlarm, shareImage, saveWidget, widgetCount } from './native.js?v=202612021021';
-import { makeCard } from './card.js?v=202612021021';
-import { runGuide } from './guide.js?v=202612021021';
-import { handCare } from './handcare.js?v=202612021021';
-import { sfx, ambient, stopAmbient, soundOn, setSound } from './sound.js?v=202612021021';
-import * as F from './fun.js?v=202612021021';
-import { training } from './train.js?v=202612021021';
+import * as db from './db.js?v=202612031251';
+import * as E from './engine.js?v=202612031251';
+import { C, loadContent, eventById, lessonById, foodById, momentById } from './content.js?v=202612031251';
+import { track } from './track.js?v=202612031251';
+import { roomHTML, mountRoom, timeOfDay, loadAnim, clipInfo } from './room.js?v=202612031251';
+import { openGames, GAMES, titleOf } from './games.js?v=202612031251';
+import * as K from './care.js?v=202612031251';
+import { openShop, openVet, openTreats } from './shop.js?v=202612031251';
+import * as M from './money.js?v=202612031251';
+import { isApp, initNative, scheduleCare, exactAlarm, shareImage, saveWidget, widgetCount } from './native.js?v=202612031251';
+import { makeCard } from './card.js?v=202612031251';
+import { runGuide } from './guide.js?v=202612031251';
+import { handCare } from './handcare.js?v=202612031251';
+import { sfx, ambient, stopAmbient, soundOn, setSound } from './sound.js?v=202612031251';
+import * as F from './fun.js?v=202612031251';
+import { training } from './train.js?v=202612031251';
 
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
@@ -225,11 +225,15 @@ function openPic(day, fresh = false) {
 }
 
 function sync() {
-  if (!P()) return;
+  if (!P() || S.farewell) return;
   const d = dayNow();
   const last = Math.min(d - 1, COURSE_DAYS);
   let changed = false;
-  for (let n = S.lastClosed + 1; n <= last; n++) { ensureEvents(n); closeDayN(n); changed = true; }
+  for (let n = S.lastClosed + 1; n <= last; n++) {
+    ensureEvents(n); closeDayN(n); changed = true;
+    // 건강·마음·습관이 모두 0 — 텅 빈 집(12/3 사용자 "책임에 대한 경각심")
+    if (S.stats.health <= 0 && S.stats.bond <= 0 && S.stats.habit <= 0) { S.farewell = { day: n }; track('farewell'); break; }
+  }
   if (d <= COURSE_DAYS && !S.dayEvents[keyOf(d)]) { ensureEvents(d); changed = true; }
   if (billMonths(Math.min(d, COURSE_DAYS))) changed = true;
   if (changed) save();
@@ -273,8 +277,9 @@ function route() {
   const h = location.hash.replace('#/', '');
   const [name] = h.split('/');
   if (name === 'book') return book();
-  if (name === 'learn') return learn();
+  if (name === 'learn' && !S.farewell) return learn();
   if (name === 'report') return report();
+  if (S.farewell) return farewell();
   return today();
 }
 window.addEventListener('hashchange', route);
@@ -812,7 +817,7 @@ async function handPlay() {
   let r = null;
   if (webgl3d()) {
     try {
-      const m = await import('./play3d.js?v=202612021021');
+      const m = await import('./play3d.js?v=202612031251');
       track(`play3d_${id}`);
       r = await (id === 'toy_tug' ? m.tug3d : m.wand3d)({ type: P().type, stage: E.stageOf(ageW(dayNow())) });
     } catch (e) { console.error(e); r = null; }
@@ -1449,7 +1454,7 @@ function report() {
     ${rep.blockers.length ? `<section class="card"><h2>먼저 풀어야 할 것</h2><ul class="tips">${rep.blockers.map((b) => `<li style="border-left-color:var(--warn)">${esc(b)}</li>`).join('')}</ul></section>` : ''}
     ${rep.tips.length ? `<section class="card"><h2>이렇게 준비해 보세요</h2><ul class="tips">${rep.tips.map((t) => `<li>${esc(t.text)}</li>`).join('')}</ul></section>` : ''}
     <section class="card"><h2>앞으로의 시간</h2><div class="future"><figure class="photo" style="transform:rotate(2deg)"><img src="${photoOf('adult', 'happy')}" alt="다 자란 모습"><figcaption>다 자라면</figcaption></figure>
-      <p class="sub" style="margin:0">${esc(petName())}${E.josa(petName(), '은/는').slice(-1)} 평균적으로 약 <b>${Math.round(life * 10) / 10}년</b>을 살아요. 1년 양육비 ${Math.round(y.min / 10000)}만~${Math.round(y.max / 10000)}만원이면, 평생 약 <b>${Math.round((y.min * life) / 1000000) * 100}만~${Math.round((y.max * life) / 1000000) * 100}만원</b> [계산]. 나이가 들수록 치료비가 늘어요(개 7세·고양이 6세 이후).</p></div>
+      <p class="sub" style="margin:0">${esc(petName())}${E.josa(petName(), '은/는').slice(-1)} 평균적으로 약 <b>${Math.round(life * 10) / 10}년</b>을 살아요. 1년 양육비 ${Math.round(y.min / 10000)}만~${Math.round(y.max / 10000)}만원이면, 평생 약 <b>${Math.round((y.min * life) / 1000000) * 100}만~${Math.round((y.max * life) / 1000000) * 100}만원</b> [계산]. 나이가 들수록 치료비가 늘어요(KB 조사 — 개 7세·고양이 6세 이후 더 크게). 나이 들면 1년에 1~2번 피·소변 검사를 권해요(AAHA).</p></div>
       <button class="src-btn" data-src="banfield2023,kb2025,mafra2025,aaha_senior2023">출처</button></section>
     ${prepCard()}
     <section class="card next-steps"><h2>실제 입양까지</h2>
@@ -1460,7 +1465,7 @@ function report() {
       <button class="src-btn" data-src="epis_course,suwon_adopt,geumcheon_adopt2026">출처</button>
       ${P().route !== 'shelter' ? '<p class="fine">이번엔 펫숍·브리더를 골랐지만, 보호센터에서 기다리는 아이들도 함께 살펴보세요.</p>' : ''}
       <p class="fine">이 앱은 입양을 권하거나 말리는 앱이 아니라 판단을 돕는 도구예요.</p></section>
-    ${final ? `${lifeOffer()}${yearOffer()}<button class="btn btn-wide" data-restart>다른 아이로 다시 체험하기</button>` : ''}`;
+    ${final ? `${lifeOffer()}${yearOffer()}<button class="btn btn-wide" data-restart>다른 아이로 다시 체험하기</button>` : S.farewell ? '<button class="btn btn-main btn-wide" data-restart>처음부터 다시 시작</button>' : ''}`;
   view.onclick = (e) => {
     if (e.target.closest('[data-album]')) bookSeg = 'album';
     if (e.target.closest('[data-prep-link]')) track('prep_link');
@@ -1492,6 +1497,29 @@ async function openCard(rep, verdict, good, final) {
     if (r === 'shared') { toast('공유했어요'); close(); } else if (r === 'saved') toast('이미지를 저장했어요'); else if (r === 'fail') toast('공유하지 못했어요');
   });
   sheet.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) URL.revokeObjectURL(u); });
+}
+
+// ---------- 이별: 돌보지 않아 건강·마음·습관이 모두 0 ----------
+// 12/3 사용자 "생명을 책임지는 건 결코 쉬운 일이 아닙니다" — 아이가 없는 거실(빈 밥그릇, 창밖 옅은 무지개)과 안내 문구, 처음부터 다시 시작
+function farewell() {
+  setTab('farewell');
+  const sr = $('#sheet-root'); if (sr.classList.contains('on')) { sr.classList.remove('on'); sr.innerHTML = ''; }   // 열려 있던 안내 창은 닫고 보여 준다
+  const nm = esc(petName());
+  view.innerHTML = `<section class="farewell">
+    <div class="fw-room" role="img" aria-label="${nm}${E.josa(petName(), '이/가').slice(-1)} 없는 텅 빈 거실"><img src="art/room/room.webp" alt=""><i class="fw-rainbow"></i><img class="fw-bowl" src="art/prop/bowl_empty.webp" alt=""></div>
+    <h2>${nm}의 자리가 비었어요</h2>
+    <p class="sub">${S.farewell.day}일째, 밥·${species() === 'dog' ? '산책' : '화장실'}·놀이를 오래 챙기지 못해 건강·마음·습관이 모두 0이 됐어요.</p>
+    <p class="fw-quote">생명을 책임지는 건<br>결코 쉬운 일이 아닙니다.</p>
+    <p class="fine">2025년 한 해에만 보호센터에 들어온 아이가 95,685마리예요. <button class="src-btn" data-src="shelter2025">출처</button></p>
+    <button class="btn btn-main btn-wide" data-restart>처음부터 다시 시작</button>
+    <p class="fw-last">진짜 아이에게는 '다시'란 없습니다.</p>
+    ${S.closed.length >= 7 && papersDone() ? '<a class="btn btn-wide" href="#/report">지금까지의 기록 보기</a>' : ''}</section>`;
+  view.onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.src) return showSources(b.dataset.src.split(','));
+    if (b.dataset.restart != null) return confirmReset();
+  };
 }
 
 // ---------- 설정 ----------

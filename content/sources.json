@@ -839,5 +839,54 @@
   "year": "2026",
   "grade": "C",
   "url": "https://search.danawa.com/dsearch.php?query=%EA%B0%95%EC%95%84%EC%A7%80%20%EB%A8%B8%ED%94%8C%EB%9F%AC"
+ },
+ "lord2009_chip": {
+  "title": "보호소에 들어온 칩 있는 동물 — 주인 못 찾은 이유 1위 틀린·끊긴 전화번호 35.4%(미국 보호소 53곳)",
+  "org": "Lord 외, JAVMA",
+  "year": "2009",
+  "grade": "B",
+  "url": "https://doi.org/10.2460/javma.235.2.160"
+ },
+ "law_register_notice": {
+  "title": "분실 10일·변경 30일 신고(동물보호법 제15조②③), 전입신고 시 주소 자동 변경(시행령 제11조④)",
+  "org": "동물보호법·시행령(국가법령정보센터)",
+  "year": "2026",
+  "grade": "A",
+  "url": "https://www.law.go.kr/법령/동물보호법"
+ },
+ "cat_register2022": {
+  "title": "고양이 동물등록 2022년 2월 1일부터 전국 확대 — 내장형만, 의무 아님",
+  "org": "데일리벳(농림축산식품부 발표 인용)",
+  "year": "2022",
+  "grade": "C",
+  "url": "https://www.dailyvet.co.kr/?p=160099"
+ },
+ "perez2024_t4": {
+  "title": "고양이 갑상선 기능항진증 27,888마리 검사 — 환자 나이 중앙값 14살, 88.8%가 10살 초과",
+  "org": "Pérez Domínguez 외, J Feline Med Surg",
+  "year": "2024",
+  "grade": "B",
+  "url": "https://doi.org/10.1177/1098612x241303304"
+ },
+ "salonen2020_anxiety": {
+  "title": "핀란드 개 13,700마리 불안 조사 — 소리 무서움 32%(불꽃놀이 26%)",
+  "org": "Salonen 외, Scientific Reports",
+  "year": "2020",
+  "grade": "B",
+  "url": "https://doi.org/10.1038/s41598-020-59837-z"
+ },
+ "dogstrust_fireworks": {
+  "title": "Helping your dog cope with fireworks — 곁에 있기, 숨으면 두기, 달래도 됨(무시는 도움 안 됨), 억지로 데리고 나가지 않기",
+  "org": "Dogs Trust",
+  "year": "2026",
+  "grade": "A",
+  "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/fireworks"
+ },
+ "bristol2013_noise": {
+  "title": "개의 소리 무서움 — 보호자는 움직임 줄어듦·침 흘림을 잘 못 알아봄(Blackwell 외 2013)",
+  "org": "브리스톨대학교 보도자료",
+  "year": "2013",
+  "grade": "B",
+  "url": "https://www.bristol.ac.uk/news/2013/9152.html"
  }
 }
